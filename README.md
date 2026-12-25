@@ -1,3 +1,5 @@
+<img src="assets/app-icon.png" width="112" alt="">
+
 # owner
 
 **Make your agents owners. RSI anything.**
@@ -8,8 +10,9 @@ every change as an experiment, and improves both the thing it owns and the way
 it works.
 
 `owner` is a skill for Claude Code, Codex, and other agents that support skills.
-It is a protocol and a set of Markdown templates. There is no server, no
-database, and no code to run.
+It is a protocol and a set of Markdown templates. The skill needs no server, no
+database, and no code to run. There is also an optional
+[desktop app](#desktop-app-optional) for macOS.
 
 ## How it works
 
@@ -44,7 +47,7 @@ limits, and it cannot change how its metric is measured to look better.
 ```sh
 git clone https://github.com/williamjinq/owner.git
 cp -R owner/skills/owner ~/.claude/skills/   # Claude Code
-cp -R owner/skills/owner ~/.agents/skills/   # Codex
+cp -R owner/skills/owner ~/.agents/skills/   # Codex, OpenCode
 ```
 
 ## Use
@@ -69,6 +72,41 @@ To run it every day, schedule that same prompt. With cron and Claude Code:
 One daily run is enough. The owner works out whether a review or a follow-up is
 due. Add the tools your goal needs to `--allowedTools`; cron may also need the
 full path to `claude`.
+
+## Desktop app (optional)
+
+![The Method page replaying how an owner changed its own rules over six weeks, using sample data](assets/app-method.gif)
+
+The app shows what is in an owner's home:
+
+- the goal and its metrics
+- each bet, with the prediction next to the result
+- the inbox, where you can write your decisions
+- the method, as a replay: each change to its own rules, whether it was kept or
+  reverted, and how the metric and its predictions were doing at that point
+
+![All owners: SEO, cold email, and a coding agent, using sample data](assets/app-gallery.png)
+
+It reads and writes the same files, so you can stop using it at any time and
+carry on with the skill alone. **Run now** starts one run. You can also turn on
+a daily run, which uses macOS `launchd`. Both use your own Claude Code, Codex, or
+OpenCode. The app finds the ones you have when it first opens, and helps you
+create your first owner from a template or in your own words.
+
+**Runs have full access by default.** The agent can run any command as you, with
+no sandbox and no approval prompts, because nobody is there to answer them. The
+limits in `GOAL.md` are instructions, not a lock. You can switch an owner to
+limited access in Settings.
+
+It is macOS only for now, and there is no signed download yet. To start it from
+source, you need Node.js and pnpm:
+
+```sh
+cd owner/app && pnpm install && pnpm start
+```
+
+To look around first, open the examples. They are made-up data, and you can also
+read them in [`examples/`](examples).
 
 ## Safety
 

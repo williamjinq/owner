@@ -22,4 +22,10 @@ None.
 
 ## History
 
-Date, rule, kept or reverted, and the evidence.
+What happened to each trial, newest last.
+
+<!-- Entry format:
+- YYYY-MM-DD kept | reverted | extended: <rule>
+  - Replaced:
+  - Evidence:
+-->
